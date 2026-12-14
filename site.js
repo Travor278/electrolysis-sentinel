@@ -47,6 +47,54 @@
     targets.forEach(t => io.observe(t));
   }
 
+  /* ---------- explainer videos: chapter buttons, the current chapter marked, play when in view ---------- */
+  for (const fig of document.querySelectorAll(".explainer")) {
+    const video = fig.querySelector("video");
+    const buttons = Array.from(fig.querySelectorAll("[data-t]"));
+    if (!video || !buttons.length) continue;
+    const starts = buttons.map(b => parseFloat(b.dataset.t));
+    const mark = () => {
+      const t = video.currentTime;
+      let k = 0;
+      starts.forEach((s, i) => { if (t >= s - 0.05) k = i; });
+      buttons.forEach((b, i) => b.setAttribute("aria-current", String(i === k)));
+    };
+    video.addEventListener("timeupdate", mark);
+    buttons.forEach((b, i) => b.addEventListener("click", () => {
+      try { video.currentTime = starts[i]; } catch (e) { /* not loaded yet */ }
+      video.play().catch(() => {});
+      mark();
+    }));
+    mark();
+    const playBtn = fig.querySelector(".ex-play"), fullBtn = fig.querySelector(".ex-full");
+    const sync = () => {
+      if (!playBtn) return;
+      playBtn.classList.toggle("on", !video.paused);
+      playBtn.setAttribute("aria-label", video.paused ? "播放" : "暂停");
+      playBtn.title = playBtn.getAttribute("aria-label");
+    };
+    const toggle = () => { if (video.paused) video.play().catch(() => {}); else video.pause(); };
+    video.addEventListener("play", sync);
+    video.addEventListener("pause", sync);
+    video.addEventListener("click", toggle);
+    if (playBtn) playBtn.addEventListener("click", toggle);
+    if (fullBtn) {
+      const frame = fig.querySelector(".ex-frame");
+      if (!frame.requestFullscreen) fullBtn.hidden = true;
+      else fullBtn.addEventListener("click", () => {
+        if (document.fullscreenElement) document.exitFullscreen(); else frame.requestFullscreen().catch(() => {});
+      });
+    }
+    sync();
+    if (!reduce && "IntersectionObserver" in window) {
+      let started = false;
+      new IntersectionObserver(([e]) => {
+        if (e.isIntersecting && !started) { started = true; video.play().catch(() => {}); }
+        else if (!e.isIntersecting && !video.paused) video.pause();
+      }, { threshold: 0.45 }).observe(video);
+    }
+  }
+
   /* ---------- reveal ---------- */
   const rv = Array.from(document.querySelectorAll(".rv, .chart, .res"));
   if (reduce || !("IntersectionObserver" in window)) {
