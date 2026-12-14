@@ -85,7 +85,7 @@
       <section class="wf-block" id="push" aria-labelledby="push-title">
         <div class="wf-block-head rv">
           <div>
-            <p class="eyebrow">逐帧巡检推送 · 23 个节点</p>
+            <p class="eyebrow">逐帧巡检推送 · 29 个节点</p>
             <h3 id="push-title">新报警才写，过护栏才发</h3>
           </div>
           <div>
@@ -95,7 +95,7 @@
         </div>
         <figure class="explainer rv">
           <div class="ex-frame">
-            <video src="img/explain-push.mp4" poster="img/explain-push.webp" muted playsinline preload="none" aria-label="逐帧巡检推送工作流讲解：先沿流程平移看三组，再按九个部分逐段推近，每段配一句说明"></video>
+            <video src="img/flow-push-light.mp4" poster="img/flow-push-light.webp" muted playsinline preload="none" aria-label="逐帧巡检推送流程导览：先看整条流程的几个模块，再逐个在原位打开，逐段说明"></video>
             <div class="ex-ctl">
               <button type="button" class="ex-play" aria-label="播放" title="播放"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M8 5.5v13l10.5-6.5Z"/><path class="pa" d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg></button>
               <button type="button" class="ex-full" aria-label="全屏" title="全屏"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -104,17 +104,17 @@
           <figcaption>
             <ol class="ex-chapters" aria-label="分段">
               <li><button type="button" data-t="0">流程导览</button></li>
-              <li><button type="button" data-t="16"><i>01</i>规范时间，识别金属</button></li>
-              <li><button type="button" data-t="22"><i>02</i>取推送材料和本班告警状态</button></li>
-              <li><button type="button" data-t="28"><i>03</i>有新报警吗？</button></li>
-              <li><button type="button" data-t="34"><i>04</i>快模型写初稿</button></li>
-              <li><button type="button" data-t="40"><i>05</i>批量发送护栏</button></li>
-              <li><button type="button" data-t="46"><i>06</i>未通过，带原因改写</button></li>
-              <li><button type="button" data-t="52"><i>07</i>慢模型重写</button></li>
-              <li><button type="button" data-t="58"><i>08</i>事实模板兜底</button></li>
-              <li><button type="button" data-t="64"><i>09</i>合成推送，附上超时提醒</button></li>
+              <li><button type="button" data-t="6"><i>01</i>规范时间，认出锌或铜</button></li>
+              <li><button type="button" data-t="12"><i>02</i>取材料和本班告警</button></li>
+              <li><button type="button" data-t="18"><i>03</i>有新报警吗</button></li>
+              <li><button type="button" data-t="30"><i>04</i>快模型写推送</button></li>
+              <li><button type="button" data-t="36"><i>05</i>过发送护栏</button></li>
+              <li><button type="button" data-t="42"><i>06</i>没过，带原因改写</button></li>
+              <li><button type="button" data-t="48"><i>07</i>还没过，慢模型重写</button></li>
+              <li><button type="button" data-t="60"><i>08</i>合成推送</button></li>
+              <li><button type="button" data-t="74"><i>09</i>出错降级</button></li>
             </ol>
-            <p class="ex-note">画面是 12-12 在智果控制台录的逐帧巡检推送画布，按部分推近；顶栏已裁去。</p>
+            <p class="ex-note">按智果里这条工作流的真实节点和连线重绘：先看全貌，再逐个打开模块。</p>
           </figcaption>
         </figure>
       </section>
@@ -146,7 +146,7 @@
         </div>
         <figure class="explainer rv">
           <div class="ex-frame">
-            <video src="img/explain-curator.mp4" poster="img/explain-curator.webp" muted playsinline preload="none" aria-label="知识采编员工作流讲解：先沿流程平移看三组，再按七个部分逐段推近，每段配一句说明"></video>
+            <video src="img/flow-curator-light.mp4" poster="img/flow-curator-light.webp" muted playsinline preload="none" aria-label="知识采编员流程导览：先看整条流程的几个模块，再逐个在原位打开，逐段说明"></video>
             <div class="ex-ctl">
               <button type="button" class="ex-play" aria-label="播放" title="播放"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M8 5.5v13l10.5-6.5Z"/><path class="pa" d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg></button>
               <button type="button" class="ex-full" aria-label="全屏" title="全屏"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -155,15 +155,17 @@
           <figcaption>
             <ol class="ex-chapters" aria-label="分段">
               <li><button type="button" data-t="0">流程导览</button></li>
-              <li><button type="button" data-t="16"><i>01</i>拟检索词</button></li>
-              <li><button type="button" data-t="22"><i>02</i>检索网页和学术文献</button></li>
-              <li><button type="button" data-t="28"><i>03</i>读原文，写知识条目</button></li>
-              <li><button type="button" data-t="34"><i>04</i>核对引文，检查数字出处</button></li>
-              <li><button type="button" data-t="40"><i>05</i>未通过，按原因重写</button></li>
-              <li><button type="button" data-t="46"><i>06</i>把工人回传写成经验条目</button></li>
-              <li><button type="button" data-t="54"><i>07</i>汇总结果，提交审核</button></li>
+              <li><button type="button" data-t="6"><i>01</i>读入缺口，分两路</button></li>
+              <li><button type="button" data-t="18"><i>02</i>拟检索词</button></li>
+              <li><button type="button" data-t="24"><i>03</i>两路检索，挑来源</button></li>
+              <li><button type="button" data-t="30"><i>04</i>读原文，写条目</button></li>
+              <li><button type="button" data-t="36"><i>05</i>核引文，过溯源护栏</button></li>
+              <li><button type="button" data-t="42"><i>06</i>没过，带原因重写</button></li>
+              <li><button type="button" data-t="54"><i>07</i>车间经验，统计后写条目</button></li>
+              <li><button type="button" data-t="60"><i>08</i>车间经验，没过就重写</button></li>
+              <li><button type="button" data-t="72"><i>09</i>汇总，交人工审核</button></li>
             </ol>
-            <p class="ex-note">画面是 12-12 在智果控制台录的知识采编员画布，按部分推近；顶栏已裁去。</p>
+            <p class="ex-note">按智果里这条工作流的真实节点和连线重绘：先看全貌，再逐个打开模块。</p>
           </figcaption>
         </figure>
       </section>

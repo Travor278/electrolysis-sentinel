@@ -53,6 +53,17 @@
     const buttons = Array.from(fig.querySelectorAll("[data-t]"));
     if (!video || !buttons.length) continue;
     const starts = buttons.map(b => parseFloat(b.dataset.t));
+    const SRC = { light: video.getAttribute("src"), dark: video.dataset.dark || video.getAttribute("src") };
+    const POST = { light: video.getAttribute("poster"), dark: video.dataset.darkPoster || video.getAttribute("poster") };
+    const pick = () => (root.dataset.theme === "dark" ? "dark" : "light");
+    if (pick() === "dark" && SRC.dark !== SRC.light) { video.src = SRC.dark; video.poster = POST.dark; }
+    document.addEventListener("es-theme", () => {
+      const want = SRC[pick()];
+      if (video.getAttribute("src") === want) return;
+      const t = video.currentTime, playing = !video.paused;
+      video.src = want; video.poster = POST[pick()];
+      video.addEventListener("loadedmetadata", () => { try { video.currentTime = t; } catch (e) {} if (playing) video.play().catch(() => {}); }, { once: true });
+    });
     const mark = () => {
       const t = video.currentTime;
       let k = 0;
