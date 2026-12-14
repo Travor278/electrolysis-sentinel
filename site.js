@@ -89,8 +89,13 @@
     if (!reduce && "IntersectionObserver" in window) {
       let started = false;
       new IntersectionObserver(([e]) => {
-        if (e.isIntersecting && !started) { started = true; video.play().catch(() => {}); }
-        else if (!e.isIntersecting && !video.paused) video.pause();
+        if (e.isIntersecting && !started) {
+          started = true;
+          video.preload = "auto";
+          if (video.readyState >= 4) video.play().catch(() => {});
+          else video.addEventListener("canplaythrough", () => video.play().catch(() => {}), { once: true });
+          video.load();
+        } else if (!e.isIntersecting && !video.paused) video.pause();
       }, { threshold: 0.45 }).observe(video);
     }
   }

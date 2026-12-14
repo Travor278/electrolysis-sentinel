@@ -37,7 +37,7 @@
     const marks = hv.querySelectorAll(".hv-hot, .hv-tag");
     // a point given as a fraction of the 1920 x 1080 frame, placed in the box under object-fit: cover
     const place = at => {
-      const img = $("img.lt", hv), pos = getComputedStyle(img).objectPosition.split(" ").map(v => parseFloat(v) / 100);
+      const img = $(".hv-poster", hv), pos = getComputedStyle(img).objectPosition.split(" ").map(v => parseFloat(v) / 100);
       const W = hv.clientWidth, H = hv.clientHeight, s = Math.max(W / 1920, H / 1080);
       const x = (W - 1920 * s) * pos[0] + at[0] * 1920 * s, y = (H - 1080 * s) * pos[1] + at[1] * 1080 * s;
       for (const el of marks) { el.style.left = x.toFixed(1) + "px"; el.style.top = y.toFixed(1) + "px"; }
@@ -52,19 +52,23 @@
     };
     onResize(() => { const st = state; state = ""; setState(st); });
     const video = $("video", hv);
-    const SRC = { light: "img/hero-light.webm", dark: "img/hero-dark.webm" };
-    const canPlay = video && video.canPlayType && video.canPlayType('video/webm; codecs="vp9"');
+    const SRC = { light: "img/hero-light.mp4", dark: "img/hero-dark.mp4" };
+    const POSTER = { light: "img/hero-light.webp", dark: "img/hero-dark.webp" };
+    const poster = $(".hv-poster", hv);
+    document.addEventListener("es-theme", () => { if (poster) poster.src = POSTER[theme()]; });
+    const canPlay = video && video.canPlayType && video.canPlayType('video/mp4; codecs="avc1.640020"');
     if (!reduce && canPlay && SRC.light) {
       hero.classList.add("has-video");
       let raf = 0, visible = false;
       const load = keep => {
         const t = keep ? video.currentTime : 0;
         video.classList.remove("ready");
+        video.preload = "auto";
         video.src = SRC[theme()];
         video.addEventListener("loadedmetadata", () => {
           try { video.currentTime = t; } catch (e) { /* not seekable yet */ }
-          if (visible) video.play().catch(() => {});
         }, { once: true });
+        video.addEventListener("canplaythrough", () => { if (visible) video.play().catch(() => {}); }, { once: true });
         video.load();
       };
       video.addEventListener("playing", () => video.classList.add("ready"));
@@ -79,7 +83,7 @@
         visible = v;
         cancelAnimationFrame(raf);
         if (v) {
-          if (!loaded) { loaded = true; load(false); } else video.play().catch(() => {});
+          if (!loaded) { loaded = true; load(false); } else if (video.readyState >= 4) video.play().catch(() => {});
           raf = requestAnimationFrame(tick);
         } else video.pause();
       });

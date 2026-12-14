@@ -53,9 +53,9 @@
     <!-- hero -->
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hv" id="hv" aria-hidden="true">
-        <img class="lt" src="img/hero-light.webp" alt="" width="1920" height="1080" fetchpriority="high">
-        <img class="dk" src="img/hero-dark.webp" alt="" width="1920" height="1080">
-        <img class="ir" src="img/hero-ir.webp" alt="" width="1920" height="1080">
+        <img class="hv-poster" src="img/hero-light.webp" alt="" width="1280" height="720" fetchpriority="high">
+        <script>if (document.documentElement.dataset.theme === "dark") document.currentScript.previousElementSibling.src = "img/hero-dark.webp";</script>
+        <img class="ir" src="img/hero-ir.webp" alt="" width="1280" height="720" loading="lazy">
         <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
         <span class="hv-hot"></span>
         <span class="hv-tag"><i></i>严重<span>近排第 6 槽 · 靠导电排一端</span></span>
@@ -110,10 +110,10 @@
             <p class="cell-read" id="cell-read"><b>整槽</b><span>只知道这一槽有问题</span></p>
           </div>
           <div class="cellpic" id="cellpic" data-k="v">
-            <img class="lt" src="img/cell-light-cold.webp" alt="" width="2400" height="900" loading="lazy">
-            <img class="lt hot" src="img/cell-light-hot.webp" alt="" width="2400" height="900" loading="lazy">
-            <img class="dk" src="img/cell-dark-cold.webp" alt="" width="2400" height="900" loading="lazy">
-            <img class="dk hot" src="img/cell-dark-hot.webp" alt="" width="2400" height="900" loading="lazy">
+            <img class="lt" src="img/cell-light-cold.webp" alt="" width="1600" height="600" loading="lazy">
+            <img class="lt hot" src="img/cell-light-hot.webp" alt="" width="1600" height="600" loading="lazy">
+            <img class="dk" src="img/cell-dark-cold.webp" alt="" width="1600" height="600" loading="lazy">
+            <img class="dk hot" src="img/cell-dark-hot.webp" alt="" width="1600" height="600" loading="lazy">
             <div class="cp-tint"><span>槽电压偏高 · 整槽一个数</span></div>
             <div class="cp-occ"><span>天车遮挡</span></div>
             <div class="cp-noise"><span>别的热源？</span></div>

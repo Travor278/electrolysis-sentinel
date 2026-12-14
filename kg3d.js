@@ -115,7 +115,7 @@ window.KG3D = function KG3D(canvas, data, opts = {}) {
   const resize = () => {
     width = canvas.clientWidth; height = canvas.clientHeight;
     mobile = width < 620;
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
     cx = width / 2; cy = height / 2 - 7;
     rx = Math.min(width * .515, height * .92);
