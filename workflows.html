@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="电解哨兵在华为云智果 AgentArts 上搭建的多智能体、7 条工作流、快慢两种模型设置、评估与试运行结果。">
+  <title>智果工作流 · 电解哨兵</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <script>try { var t = localStorage.getItem("es-theme"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch (e) {}</script>
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-mark" viewBox="0 0 26 26"><rect x="4.5" y="7" width="3.2" height="15" rx="1.6" fill="currentColor"/><rect x="11.4" y="9.5" width="3.2" height="12.5" rx="1.6" fill="currentColor"/><rect x="18.3" y="7" width="3.2" height="15" rx="1.6" fill="currentColor"/><circle cx="13" cy="4.6" r="2.6" fill="#ff8a1f"/></symbol>
+    <symbol id="i-gh" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></symbol>
+  </svg>
+  <a class="skip" href="#main">跳到正文</a>
+
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="index.html" aria-label="电解哨兵 首页"><svg aria-hidden="true"><use href="#i-mark"/></svg>电解哨兵</a>
+      <nav class="nav" aria-label="本页导航">
+        <a href="#multi">多智能体</a>
+        <a href="#push">逐帧推送</a>
+        <a href="#models">快慢模型</a>
+        <a href="#curator">知识采编员</a>
+        <a href="#others">其余工作流</a>
+        <a href="#eval">评估</a>
+      </nav>
+      <div class="tools">
+        <a class="tlink" href="report.html">作品报告</a>
+        <a class="tlink wide" href="workflows.html" aria-current="page">智果工作流</a>
+        <a class="ibtn" href="https://github.com/Travor278/electrolysis-sentinel" target="_blank" rel="noopener" aria-label="GitHub 仓库" title="GitHub"><svg aria-hidden="true"><use href="#i-gh"/></svg></a>
+        <div class="theme-seg" role="group" aria-label="页面配色">
+          <button type="button" data-set-theme="light" aria-pressed="true" aria-label="浅色" title="浅色"><svg aria-hidden="true"><use href="#i-sun"/></svg></button>
+          <button type="button" data-set-theme="dark" aria-pressed="false" aria-label="深色" title="深色"><svg aria-hidden="true"><use href="#i-moon"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="wrap">
+        <p class="eyebrow">华为云智果 AgentArts</p>
+        <h1 class="h1" id="page-title">智果工作流</h1>
+        <p class="sub">巡检的每一步都搭在智果上：一个多智能体控制器分派 5 条业务工作流，另有知识采编员和知识问答两条独立工作流。模型统一走 MaaS 的 DeepSeek-V4.1-Flash，重计算由 35 个 MCP 工具完成。下面的截图都来自智果控制台。</p>
+        <div class="facts4 rv">
+          <div class="fact"><b>7</b><span>条工作流</span><small>5 条业务 + 采编员 + 知识问答</small></div>
+          <div class="fact"><b>35</b><span>个 MCP 工具</span><small>另开 14 个只读工具给问答助手</small></div>
+          <div class="fact"><b>19</b><span>个 MCP 节点带异常分支</span><small>超时 60 秒，重试一次再降级</small></div>
+          <div class="fact"><b>4</b><span>个 Skill</span><small>挂在托管智能体上</small></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <section class="wf-row" id="multi" aria-labelledby="multi-title">
+        <div class="wf-text rv">
+          <p class="eyebrow">多智能体</p>
+          <h3 id="multi-title">一个入口，按意图分派</h3>
+          <p>每一帧巡检、班组长的提问、现场回传，都先进"多 Agent 控制器"。它用大模型识别意图，从 5 条子工作流里选一条执行，并把需要的参数（车间时间、班次、槽号）一起交过去。</p>
+          <ul class="wf-steps">
+            <li>逐帧巡检推送：某一帧要发给工人的推送</li>
+            <li>交班日志：写或查看某一班的日志</li>
+            <li>班组长问答：问巡检数据和处置</li>
+            <li>疑难板复核：慢模型复核快模型拿不准的板</li>
+            <li>现场回传：工人或眼镜报回来的处理结果</li>
+          </ul>
+          <div class="wf-meta"><span>思考规划模型 DeepSeek-V4.1-Flash</span><span>实测分派 4/4 正确，另测铜 3 锌 1</span></div>
+        </div>
+        <div class="backdrop rv">
+          <figure class="shot">
+            <div class="shot-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>智果 · 电解哨兵巡检多智能体 · 控制器配置</span></div>
+            <img src="img/zg-ctrl.webp" width="1400" height="968" loading="lazy" alt="智果多智能体配置：左边多 Agent 控制器连着 5 个子工作流，右边是控制器的模型配置、提示词、意图识别模式和 5 个子智能体">
+          </figure>
+        </div>
+      </section>
+
+      <section class="wf-row flip" id="push" aria-labelledby="push-title">
+        <div class="wf-text rv">
+          <p class="eyebrow">逐帧巡检推送</p>
+          <h3 id="push-title">新报警才写，过护栏才发</h3>
+          <p>给定一个时刻，取这一帧的推送材料；没有新报警就只续报。新报警交给快模型写成工人能直接看的推送，再过 7 项发送护栏。</p>
+          <ul class="wf-steps">
+            <li>规范车间时间，认出锌还是铜</li>
+            <li>MCP 取这一帧的推送材料（槽号、板位、等级、证据片段）</li>
+            <li>快模型写推送 → 批量发送护栏</li>
+            <li>不过：带原因改写一次 → 仍不过：慢模型深度思考重写</li>
+            <li>还不过就发事实模板，并注明是哪一级写的</li>
+          </ul>
+          <div class="wf-meta"><span>7 项护栏</span><span>末尾附本班处理情况和超时提醒</span></div>
+        </div>
+        <div class="rv">
+          <div class="backdrop">
+            <figure class="shot">
+              <div class="shot-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>画布全景（缩到 22%）</span></div>
+              <img src="img/zg-push-strip.webp" width="1880" height="290" loading="lazy" alt="逐帧巡检推送工作流的画布全景，节点从左到右排成一条长链，后段分出改写和慢模型两条支路">
+            </figure>
+            <figure class="shot" style="margin-top:22px;max-width:420px;margin-left:auto">
+              <div class="shot-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>试运行结果 · 5.14 秒</span></div>
+              <img src="img/zg-result.webp" width="496" height="968" loading="lazy" alt="一次试运行的结果：2023-05-24 07:27 这一帧共 12 条推送，其中新报警 2 条由快模型一次写成，2 条里 2 条原文通过护栏，其余为续报模板">
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="wf-row" id="models" aria-labelledby="models-title">
+        <div class="wf-text rv">
+          <p class="eyebrow">快慢协作</p>
+          <h3 id="models-title">同一个模型，两种设置</h3>
+          <p>快模型和慢模型都是 DeepSeek-V4.1-Flash：快模型关深度思考、最大回复 4,096；慢模型开深度思考、最大回复 8,192。推送、交班日志、班组长问答三条工作流都按"快写 → 护栏 → 带原因改写 → 护栏 → 慢模型 → 护栏 → 事实模板"兜底。</p>
+          <p>12-12 故障注入实测：往快模型的稿子里塞一个材料里没有的数，推送和问答两次都被护栏拦下，由慢模型重写后通过；推送全程 13 秒、1,977 token。</p>
+          <p style="margin-top:18px"><a class="more-link" href="index.html#fastslow">看逐步回放<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+        </div>
+        <div class="proof-shots rv">
+          <figure><div class="shot"><img src="img/zg-fast.webp" width="586" height="542" loading="lazy" alt="快模型写推送节点：深度思考关闭，最大回复长度 4,096"></div><figcaption><i style="background:var(--fast)"></i>快模型写推送 · 深度思考 关</figcaption></figure>
+          <figure><div class="shot"><img src="img/zg-slow.webp" width="586" height="542" loading="lazy" alt="慢模型重写节点：深度思考开启，最大回复长度 8,192"></div><figcaption><i style="background:var(--slow)"></i>慢模型重写 · 深度思考 开</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="wf-row flip" id="curator" aria-labelledby="curator-title">
+        <div class="wf-text rv">
+          <p class="eyebrow">知识采编员 · 36 个节点</p>
+          <h3 id="curator-title">缺什么，补什么，补完验收</h3>
+          <p>知识问答答错或答不全的题记成缺口。采编员拿到缺口后联网采资料或取车间统计，写成条目；引文要逐字对上原文才发回执，条目里的数字要能在引文或统计里找到。通过的条目经人工审核后发布新版本，再用冻结题库逐题验收。</p>
+          <ul class="wf-steps">
+            <li>检索：中文网页、OpenAlex 学术文献</li>
+            <li>读原文，写条目（现象、原因、处置，标出处和适用金属）</li>
+            <li>引文核对 → 溯源护栏；没过带原因重写一次</li>
+            <li>人工审核 → 发布 v1 … v5</li>
+          </ul>
+          <div class="wf-meta"><span>六轮 88 个任务</span><span>溯源拦下 9 条</span><span>车间经验题 0 → 10/10</span></div>
+        </div>
+        <div class="backdrop rv">
+          <figure class="shot">
+            <div class="shot-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>知识采编员 · 画布全景（缩到 20%）</span></div>
+            <img src="img/zg-curator-strip.webp" width="1850" height="263" loading="lazy" alt="知识采编员工作流的画布全景，36 个节点分成上下两条支路后汇合">
+          </figure>
+        </div>
+      </section>
+
+      <section class="chapter" id="others" aria-labelledby="others-title">
+        <div class="sec-head rv" style="margin-bottom:clamp(40px,5vw,64px)">
+          <p class="eyebrow">其余工作流</p>
+          <h2 class="h2" id="others-title" style="font-size:clamp(32px,4vw,56px)">每条都有自己的护栏</h2>
+        </div>
+        <div class="facts4 rv" style="margin-top:0">
+          <div class="fact"><span style="margin-top:0;font-size:20px;font-weight:700;color:var(--ink)">交班日志</span><small style="margin-top:10px;font-size:15px;line-height:1.7">只用本班封存的事实，带 2 篇范例；过 13 项护栏（铜 15 项），漏写预警板也算不过。</small></div>
+          <div class="fact"><span style="margin-top:0;font-size:20px;font-weight:700;color:var(--ink)">班组长问答</span><small style="margin-top:10px;font-size:15px;line-height:1.7">槽号、日期必须出自问题，缺了就反问；回答里的数字要能在工具材料里找到。</small></div>
+          <div class="fact"><span style="margin-top:0;font-size:20px;font-weight:700;color:var(--ink)">疑难板复核</span><small style="margin-top:10px;font-size:15px;line-height:1.7">快模型拿不准的板，交慢模型读卷宗给意见；过护栏后只给班组长参考，不改推送。</small></div>
+          <div class="fact"><span style="margin-top:0;font-size:20px;font-weight:700;color:var(--ink)">现场回传</span><small style="margin-top:10px;font-size:15px;line-height:1.7">核对出处后记进告警日志；严重 10 分钟、中等 60 分钟没人回传算超时。</small></div>
+        </div>
+      </section>
+
+      <section class="wf-row" id="eval" aria-labelledby="eval-title">
+        <div class="wf-text rv">
+          <p class="eyebrow">评估与观测</p>
+          <h3 id="eval-title">用平台自己的评估对比版本</h3>
+          <p>知识自进化的三个版本在智果上做离线评估对比：正确性由进化前的 0.59 升到 0.95，参考答案遵从度由 0.39 升到 0.64。另做了在线评估、失效分析和调用链观测；失效分析查出部署后的单智能体会越权联网，据此给它单开只读的 14 个工具。</p>
+          <div class="wf-meta"><span>离线评估 40 题：正确 1.00 · 相关 0.93</span><span>运行时 API 3/3 成功</span></div>
+        </div>
+        <div class="backdrop rv">
+          <figure class="shot">
+            <div class="shot-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>智果 · 评估任务对比</span></div>
+            <img src="img/zg-compare.webp" width="1574" height="874" loading="lazy" alt="智果评估对比页：基线组（知识进化 v3）、对照组 1（原文直接入库）、对照组 2（进化前 v0）的正确性 0.95、0.77、0.59，参考答案遵从度 0.64、0.55、0.39">
+          </figure>
+        </div>
+      </section>
+    </div>
+
+    <section class="sec closing" id="more" aria-labelledby="more-title">
+      <div class="closing-bg" aria-hidden="true"><img src="electrowinning-hall.webp" alt="" width="1672" height="941" loading="lazy"></div>
+      <div class="wrap">
+        <header class="sec-head rv"><h2 class="h2" id="more-title">接着看</h2></header>
+        <div class="go rv">
+          <a href="report.html"><small>作品报告</small><b>从问题到结果</b><p>架构、快慢协作、知识自进化、评测方法和全部结果。</p><span class="arr">打开报告<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+          <a href="index.html"><small>首页</small><b>电解哨兵</b><p>一页看完：从整槽报警到一块极板，快慢协作，知识自进化，知识图谱。</p><span class="arr">回到首页<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+        </div>
+        <p class="caveat">截图取自华为云智果控制台，已裁去账号栏。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-in">
+      <a class="brand" href="index.html"><svg aria-hidden="true"><use href="#i-mark"/></svg>电解哨兵</a>
+      <nav aria-label="页脚">
+        <a href="index.html">首页</a>
+        <a href="report.html">作品报告</a>
+        <a href="https://github.com/Travor278/electrolysis-sentinel" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <p>华为 ICT 大赛 · 赛题 2 · 中南大学铜哨队</p>
+    </div>
+  </footer>
+</body>
+</html>

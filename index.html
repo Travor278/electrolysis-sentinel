@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="电解哨兵：面向有色金属电解的巡检智能体。红外热像定位短路极板，华为云智果 AgentArts 多智能体取证、推送、交班；快慢两种模型协作，知识库自进化，知识图谱支撑问答。">
+  <title>电解哨兵 · 有色金属电解巡检智能体</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <script>try { var t = localStorage.getItem("es-theme"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch (e) {}</script>
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+  <script src="kg-data.js" defer></script>
+  <script src="kg3d.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-mark" viewBox="0 0 26 26"><rect x="4.5" y="7" width="3.2" height="15" rx="1.6" fill="currentColor"/><rect x="11.4" y="9.5" width="3.2" height="12.5" rx="1.6" fill="currentColor"/><rect x="18.3" y="7" width="3.2" height="15" rx="1.6" fill="currentColor"/><circle cx="13" cy="4.6" r="2.6" fill="#ff8a1f"/></symbol>
+    <symbol id="i-gh" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></symbol>
+    <symbol id="i-replay" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M2.8 6.5A5.5 5.5 0 1 1 3 10.2M2.5 2.8v3.9h3.9"/></symbol>
+  </svg>
+  <a class="skip" href="#main">跳到正文</a>
+
+  <header class="top over">
+    <div class="wrap top-in">
+      <a class="brand" href="#top" aria-label="电解哨兵 首页"><svg aria-hidden="true"><use href="#i-mark"/></svg>电解哨兵</a>
+      <nav class="nav" aria-label="页面导航">
+        <a href="#loop">闭环</a>
+        <a href="#platform">智果</a>
+        <a href="#fastslow">快慢协作</a>
+        <a href="#evolve">自进化</a>
+        <a href="#graph">知识图谱</a>
+        <a href="#field">现场</a>
+        <a href="#results">结果</a>
+      </nav>
+      <div class="tools">
+        <a class="tlink" href="report.html">作品报告</a>
+        <a class="tlink wide" href="workflows.html">智果工作流</a>
+        <a class="ibtn" href="https://github.com/Travor278/electrolysis-sentinel" target="_blank" rel="noopener" aria-label="GitHub 仓库" title="GitHub"><svg aria-hidden="true"><use href="#i-gh"/></svg></a>
+        <div class="theme-seg" role="group" aria-label="页面配色">
+          <button type="button" data-set-theme="light" aria-pressed="true" aria-label="浅色" title="浅色"><svg aria-hidden="true"><use href="#i-sun"/></svg></button>
+          <button type="button" data-set-theme="dark" aria-pressed="false" aria-label="深色" title="深色"><svg aria-hidden="true"><use href="#i-moon"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- hero -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hv" id="hv" aria-hidden="true">
+        <img class="lt" src="img/hero-light.webp" alt="" width="1920" height="1080" fetchpriority="high">
+        <img class="dk" src="img/hero-dark.webp" alt="" width="1920" height="1080">
+        <img class="ir" src="img/hero-ir.webp" alt="" width="1920" height="1080">
+        <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        <span class="hv-hot"></span>
+        <span class="hv-tag"><i></i>严重<span>近排第 6 槽 · 靠导电排一端</span></span>
+      </div>
+      <p class="hv-hud" aria-hidden="true"><i></i>侧墙固定热像仪 · 每 30 分钟一帧</p>
+      <div class="hero-shade"></div>
+      <div class="wrap hero-in">
+        <p class="hero-kicker">华为 ICT 大赛 · 赛题 2 · 华为云智果 AgentArts</p>
+        <h1 id="hero-title">电解哨兵</h1>
+        <p class="hero-lead">面向有色金属电解的巡检智能体</p>
+        <p class="hero-sub">红外热像找到短路的那一块极板；智果上的多智能体取证、推送、交班，工人的回传沉淀成车间经验。</p>
+        <div class="hero-cta">
+          <a class="btn btn-solid" href="report.html">看作品报告<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-line" href="workflows.html">智果工作流</a>
+        </div>
+      </div>
+      <div class="wrap hero-foot">
+        <span class="where">锌电积 · 铜电解精炼</span>
+        <a class="scroll" href="#overview"><i aria-hidden="true"></i>向下</a>
+      </div>
+    </section>
+
+    <!-- overview -->
+    <section class="sec" id="overview" aria-label="概览">
+      <div class="wrap">
+        <p class="statement rv"><span class="soft">过去靠工人定时逐槽排查，</span>现在哪一块板短路，手机上直接看到。</p>
+        <div class="kpis rv">
+          <div class="kpi"><p class="kpi-v">−22.7<small>%</small></p><p class="kpi-l">极板误报</p><p class="kpi-s">1,227 → 949 次</p></div>
+          <div class="kpi"><p class="kpi-v">79.3<small>%</small></p><p class="kpi-l">严重槽召回</p><p class="kpi-s">纯检测器 62.2%</p></div>
+          <div class="kpi"><p class="kpi-v">10<small>/10</small></p><p class="kpi-l">车间经验题答对</p><p class="kpi-s">知识进化前 0 题</p></div>
+          <div class="kpi"><p class="kpi-v">0.754</p><p class="kpi-l">知识检索召回</p><p class="kpi-s">接入知识图谱前 0.677</p></div>
+        </div>
+        <p class="kpi-note">检测：419 帧留出测试（5 月 20–31 日），阈值在测试前选定　·　知识：冻结题库，逐题对比</p>
+      </div>
+    </section>
+
+    <!-- 01 loop -->
+    <section class="sec sec-alt" id="loop" aria-labelledby="loop-title">
+      <div class="wrap">
+        <header class="sec-head rv">
+          <p class="eyebrow">巡检闭环</p>
+          <h2 class="h2" id="loop-title">从整槽报警，<br>到一块极板</h2>
+          <p class="sub">槽电压只到整槽；单帧热像会被天车遮挡、被别的热源干扰。电解哨兵跨帧取证，定位到板，再推给工人。</p>
+        </header>
+        <figure class="card cellfig rv" id="cellfig" aria-label="一个电解槽，32 块阴阳极板交替，两侧是铜导电排。三种看法：槽电压只知道整槽；单帧热像有遮挡和干扰；电解哨兵跨帧取证，定位到第 20 块靠导电排一端发热。">
+          <div class="cell-top">
+            <div class="seg3" role="group" aria-label="三种看法">
+              <button type="button" data-k="v" aria-pressed="true">槽电压</button>
+              <button type="button" data-k="f" aria-pressed="false">单帧热像</button>
+              <button type="button" data-k="e" aria-pressed="false">电解哨兵 · 跨帧取证</button>
+            </div>
+            <p class="cell-read" id="cell-read"><b>整槽</b><span>只知道这一槽有问题</span></p>
+          </div>
+          <div class="cellpic" id="cellpic" data-k="v">
+            <img class="lt" src="img/cell-light-cold.webp" alt="" width="2400" height="900" loading="lazy">
+            <img class="lt hot" src="img/cell-light-hot.webp" alt="" width="2400" height="900" loading="lazy">
+            <img class="dk" src="img/cell-dark-cold.webp" alt="" width="2400" height="900" loading="lazy">
+            <img class="dk hot" src="img/cell-dark-hot.webp" alt="" width="2400" height="900" loading="lazy">
+            <div class="cp-tint"><span>槽电压偏高 · 整槽一个数</span></div>
+            <div class="cp-occ"><span>天车遮挡</span></div>
+            <div class="cp-noise"><span>别的热源？</span></div>
+            <div class="cp-mark"><span>第 20 块</span></div>
+          </div>
+          <div class="cell-ruler" aria-hidden="true">
+            <span style="left:7.375%">1</span><span style="left:26.625%">8</span><span style="left:48.625%">16</span><span class="hl" style="left:59.625%">20</span><span style="left:70.625%">24</span><span style="left:92.625%">32</span>
+          </div>
+          <p class="cell-note" id="cell-note">槽电压是整槽一个数：知道这一槽不对，不知道是哪块板。</p>
+        </figure>
+        <div class="flow rv" aria-label="巡检闭环六步">
+          <span class="flow-dot" aria-hidden="true"></span>
+          <ol>
+            <li><b>热像检测</b><span>YOLO11s 框出疑似短路，换算成槽号和板位</span></li>
+            <li><b>跨帧取证</b><span>邻帧、遮挡、槽电压，按需调 MCP 工具补证</span></li>
+            <li><b>分级</b><span>按热像和时间变化复判轻、中、重</span></li>
+            <li><b>推送</b><span>新报警才写，过护栏再发到工人手机</span></li>
+            <li><b>回传</b><span>已到现场、已处理、误报，一键回传</span></li>
+            <li><b>交班与沉淀</b><span>写交班日志，回传统计成车间经验</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 platform -->
+    <section class="sec" id="platform" aria-labelledby="platform-title">
+      <div class="wrap">
+        <header class="sec-head rv">
+          <p class="eyebrow">华为云智果 AgentArts</p>
+          <h2 class="h2" id="platform-title">一个入口，五条工作流</h2>
+          <p class="sub">每一帧巡检、班组长的提问、现场回传，都先进多智能体控制器，由它识别意图再分派。重计算做成 35 个 MCP 工具，由 AILab 后端提供。</p>
+        </header>
+        <div class="plat">
+          <ul class="wf-list rv">
+            <li><i></i><b>逐帧巡检推送</b><span>新报警才写，过 7 项护栏再发</span></li>
+            <li><i></i><b>交班日志</b><span>只用本班封存的事实，过 13 项护栏</span></li>
+            <li><i></i><b>班组长问答</b><span>数字必须出自工具返回的材料</span></li>
+            <li><i class="s2"></i><b>疑难板复核</b><span>慢模型深想，意见只给班组长参考</span></li>
+            <li><i></i><b>现场回传</b><span>超时提醒，处理后仍报再追</span></li>
+          </ul>
+          <div class="backdrop rv">
+            <figure class="shot">
+              <div class="shot-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>智果 · 多智能体配置</span></div>
+              <img src="img/zg-multi.webp" width="860" height="842" loading="lazy" alt="智果多智能体配置画布：多 Agent 控制器（思考规划模型 deepseek-v4.1-flash）连着逐帧巡检推送、交班日志、班组长问答、疑难板复核、现场回传五个子工作流">
+            </figure>
+          </div>
+        </div>
+        <div class="facts4 rv">
+          <div class="fact"><b>5</b><span>条业务工作流</span><small>另有知识采编员、知识问答</small></div>
+          <div class="fact"><b>35</b><span>个 MCP 工具</span><small>统一报错格式，可重试</small></div>
+          <div class="fact"><b>71</b><span>条知识（v5）</span><small>另有 4,567 条图谱关系</small></div>
+          <div class="fact"><b>4</b><span>个 Skill</span><small>推送、交班、告警闭环、工具故障</small></div>
+        </div>
+        <p class="sec-foot"><a class="more-link" href="workflows.html">看 7 条工作流的画布<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+      </div>
+    </section>
+
+    <!-- 03 fast and slow -->
+    <section class="sec sec-alt" id="fastslow" aria-labelledby="fastslow-title">
+      <div class="wrap">
+        <header class="sec-head rv">
+          <p class="eyebrow">快慢协作</p>
+          <h2 class="h2" id="fastslow-title">快模型先写，<br>慢模型兜底</h2>
+          <p class="sub">同一个 DeepSeek-V4.1-Flash：关掉深度思考当快模型，打开当慢模型。中间隔着一道发送护栏，快模型写不对，才轮到慢模型。</p>
+        </header>
+        <figure class="swim rv" id="swim" aria-label="智果试运行实录：快模型写推送 551 token，被注入一个材料里没有的数，护栏拦下；快模型带原因改写 700 token，仍被注入、仍没过；交给慢模型深度思考重写 726 token，护栏 7 项全过，推送发出，全程 13.1 秒。">
+          <div class="swim-head">
+            <p><b>智果试运行实录</b> · 故障注入：往快模型的稿子里塞一个材料里没有的数</p>
+            <button type="button" class="replay" id="swim-replay"><svg aria-hidden="true"><use href="#i-replay"/></svg>重放</button>
+          </div>
+          <div class="lanes" id="lanes">
+            <div class="lane-bg l1"></div><div class="lane-bg l2"></div><div class="lane-bg l3"></div>
+            <p class="lane-name l1"><b>快模型</b><span>关深度思考</span></p>
+            <p class="lane-name l2"><b>发送护栏</b><span>7 项检查</span></p>
+            <p class="lane-name l3"><b>慢模型</b><span>开深度思考</span></p>
+            <div class="node fast" style="grid-row:1;grid-column:2"><span class="lane-tag">快模型</span><b>写推送</b><small>551 token</small></div>
+            <div class="node no" style="grid-row:2;grid-column:3"><span class="lane-tag">护栏</span><span class="mk">✕</span><b>有证据里没有的数</b><small>9.87 V</small></div>
+            <div class="node fast" style="grid-row:1;grid-column:4"><span class="lane-tag">快模型</span><b>带原因改写</b><small>700 token</small></div>
+            <div class="node no" style="grid-row:2;grid-column:5"><span class="lane-tag">护栏</span><span class="mk">✕</span><b>改写稿仍没过</b><small>又被注入</small></div>
+            <div class="node slow" style="grid-row:3;grid-column:6"><span class="lane-tag">慢模型</span><b>深度思考重写</b><small>726 token</small></div>
+            <div class="node yes" style="grid-row:2;grid-column:7"><span class="lane-tag">护栏</span><span class="mk">✓</span><b>7 项全过</b><small>1 条里 1 条原文通过</small></div>
+            <div class="node out" style="grid-row:2;grid-column:8"><span class="lane-tag">发出</span><b>推送到工人手机</b><small>全程 13.1 s</small></div>
+            <svg class="wires" id="wires" aria-hidden="true"></svg>
+          </div>
+          <div class="drafts">
+            <div class="draft bad">
+              <h3><i>✕</i>快模型的稿子（被注入后）</h3>
+              <p>4 号槽第 5 块板：中等，当班处理。依据：和相邻板比更热；发热范围只在一小段；近3小时一直在发热。推断：持续发热，多为析出锌凸起或极板变形<mark>；槽电压 9.87 V</mark>。</p>
+              <p class="why"><b>护栏：</b>出现了证据里没有的数字；推断原因没有照抄</p>
+            </div>
+            <div class="draft good">
+              <h3><i>✓</i>慢模型重写，发出</h3>
+              <p>4 号槽第 5 块板：中等，当班处理。依据：和相邻板比更热；发热范围只在一小段；近3小时一直在发热。推断：持续发热，多为析出锌凸起或极板变形。</p>
+              <p class="why"><b>护栏：</b>7 项全部通过，数字和原因都出自证据</p>
+            </div>
+          </div>
+        </figure>
+        <div class="proof rv">
+          <div>
+            <h3>在智果画布上，是同一个模型节点的两种设置</h3>
+            <p>快模型写推送：深度思考关，最大回复 4,096。慢模型重写：深度思考开，最大回复 8,192。推送、交班日志、班组长问答三条工作流都按这个顺序兜底：快写 → 护栏 → 带原因改写 → 护栏 → 慢模型 → 护栏 → 事实模板。</p>
+          </div>
+          <div class="proof-shots">
+            <figure><div class="shot"><img src="img/zg-fast.webp" width="586" height="542" loading="lazy" alt="智果画布上“快模型写推送”节点的模型配置：深度思考关闭，最大回复长度 4,096"></div><figcaption><i style="background:var(--fast)"></i>快模型写推送 · 深度思考 关</figcaption></figure>
+            <figure><div class="shot"><img src="img/zg-slow.webp" width="586" height="542" loading="lazy" alt="智果画布上“慢模型重写（深度思考）”节点的模型配置：深度思考开启，最大回复长度 8,192"></div><figcaption><i style="background:var(--slow)"></i>慢模型重写 · 深度思考 开</figcaption></figure>
+          </div>
+        </div>
+        <div class="stats3 rv">
+          <div><b>1<small>次过</small></b><span>常规帧，快模型够用</span><p>12-12 实跑一帧：2 条新报警，快模型一次写对，不用叫慢模型。</p></div>
+          <div><b>2/2</b><span>注入的坏稿全被拦下</span><p>推送和班组长问答各注入一次“材料里没有的数”，护栏都拦住，慢模型重写后通过。</p></div>
+          <div><b>19</b><span>个 MCP 节点出错不编数</span><p>工具超时重试一次，仍失败走降级分支：只说哪一步取数失败、现场该怎么做。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 evolution -->
+    <section class="sec" id="evolve" aria-labelledby="evolve-title">
+      <div class="wrap">
+        <header class="sec-head rv">
+          <p class="eyebrow">知识自进化</p>
+          <h2 class="h2" id="evolve-title">答不上的题，<br>变成下一版的知识</h2>
+          <p class="sub">知识采编员从答错的题里找缺口，联网采资料、逐字核对引文，人工审核后发布新版本；工人回传也统计成车间经验入库。每一版都用冻结题库逐题验收。</p>
+        </header>
+        <div class="evo">
+          <div class="card evo-card rv">
+            <h3>每一轮怎么走</h3>
+            <div class="ring" id="ring">
+              <svg viewBox="0 0 560 440" role="img" aria-label="闭环：冻结题库验收，找出缺口，联网采资料，核对引文，人工审核，发布新版本，再回到题库验收">
+                <circle class="track" cx="280" cy="220" r="150"/>
+                <path class="run" id="ring-run" d="M280 70 A150 150 0 0 1 409.9 145" />
+                <g class="stn" data-i="0"><circle cx="280" cy="70" r="9"/><text x="280" y="28" text-anchor="middle">冻结题库验收</text><text class="s" x="280" y="50" text-anchor="middle">94 题，逐题对比</text></g>
+                <g class="stn" data-i="1"><circle cx="409.9" cy="145" r="9"/><text x="428" y="138">找出缺口</text><text class="s" x="428" y="160">答错、没答全的题</text></g>
+                <g class="stn" data-i="2"><circle cx="409.9" cy="295" r="9"/><text x="428" y="288">联网采资料</text><text class="s" x="428" y="310">中文网页、学术文献</text></g>
+                <g class="stn" data-i="3"><circle cx="280" cy="370" r="9"/><text x="280" y="404" text-anchor="middle">核对引文</text><text class="s" x="280" y="426" text-anchor="middle">逐字对原文，数字要有出处</text></g>
+                <g class="stn" data-i="4"><circle cx="150.1" cy="295" r="9"/><text x="132" y="288" text-anchor="end">人工审核</text><text class="s" x="132" y="310" text-anchor="end">通过才入库</text></g>
+                <g class="stn" data-i="5"><circle cx="150.1" cy="145" r="9"/><text x="132" y="138" text-anchor="end">发布新版本</text><text class="s" x="132" y="160" text-anchor="end">v1 … v5</text></g>
+                <circle class="ring-dot" r="7" fill="var(--heat-2)"/>
+              </svg>
+              <div class="ring-core"><b>v0 → v5</b><span>六轮采编<br>车间经验来自工人回传</span></div>
+            </div>
+          </div>
+          <div class="card evo-card chart-card rv">
+            <div class="chart-top">
+              <div>
+                <p class="big-delta">0<span class="arrow">→</span>10<small>/10</small></p>
+                <p class="delta-l">车间经验题答对<span>p = 0.002</span></p>
+              </div>
+              <div class="legend">
+                <span><i style="background:var(--heat-2)"></i>车间经验题（10 题）</span>
+                <span><i style="background:var(--faint)"></i>公开资料题（8 题）</span>
+              </div>
+            </div>
+            <div class="chart" id="evo-chart">
+              <svg class="base" viewBox="0 0 700 330" aria-hidden="true">
+                <g class="grid"><line x1="40" y1="20" x2="690" y2="20"/><line x1="40" y1="130" x2="690" y2="130"/><line x1="40" y1="240" x2="690" y2="240"/></g>
+                <g class="ax"><text x="30" y="24" text-anchor="end">100%</text><text x="30" y="134" text-anchor="end">50%</text><text x="30" y="244" text-anchor="end">0</text>
+                  <text x="60" y="266" text-anchor="middle">v0</text><text x="186" y="266" text-anchor="middle">v1</text><text x="312" y="266" text-anchor="middle">v2</text><text x="438" y="266" text-anchor="middle">v3</text><text x="564" y="266" text-anchor="middle">v4</text><text x="670" y="266" text-anchor="middle">v5 在用</text></g>
+                <g class="ax"><text x="40" y="298">旧题保持</text><text x="40" y="322">无答案拒答</text></g>
+                <g class="checks" fill="var(--ok)" font-size="15" font-weight="700" text-anchor="middle">
+                  <text x="186" y="298">9/9</text><text x="312" y="298">9/9</text><text x="438" y="298">9/9</text><text x="564" y="298">9/9</text><text x="670" y="298">9/9</text>
+                  <text x="186" y="322">8/8</text><text x="312" y="322">8/8</text><text x="438" y="322">8/8</text><text x="564" y="322">8/8</text><text x="670" y="322">8/8</text>
+                </g>
+              </svg>
+              <svg class="draw" viewBox="0 0 700 330" role="img" aria-label="车间经验题：v0 0 题，v1 3 题，v2 起 10 题全对；公开资料题：0、1、2、3、3、3 题（共 8 题）；每一版旧题 9/9 保持、无答案题 8/8 拒答">
+                <polyline class="ln a1" points="60,240 186,212.5 312,185 438,157.5 564,157.5 670,157.5"/>
+                <polyline class="ln a2" points="60,240 186,174 312,20 438,20 564,20 670,20"/>
+                <g class="late">
+                  <circle class="pt" cx="60" cy="240" r="6"/><circle class="pt" cx="186" cy="174" r="6"/><circle class="pt" cx="312" cy="20" r="6"/><circle class="pt" cx="670" cy="20" r="6"/>
+                  <text class="lbl" x="60" y="226" text-anchor="middle">0</text><text class="lbl" x="186" y="160" text-anchor="middle">3</text><text class="lbl" x="312" y="44" text-anchor="middle">10</text>
+                  <text class="lbl m" x="670" y="146" text-anchor="end">3/8</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="stats3 rv">
+          <div><b>25<small>/25</small></b><span>旧题一道没丢</span><p>两批旧知识题，进化之后仍然全部答对。</p></div>
+          <div><b>16<small>/16</small></b><span>没答案的题全部拒答</span><p>知识库里没有的，就说没有，不编数字。</p></div>
+          <div><b>13 : 0</b><span>94 题逐题对比</span><p>v0 → v4 变好 13 题、变差 0 题，p = 0.0002。公开资料题只在被问到的缺口上涨。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 knowledge graph -->
+    <section class="sec sec-alt" id="graph" aria-labelledby="graph-title">
+      <div class="wrap">
+        <header class="sec-head rv">
+          <p class="eyebrow">知识图谱</p>
+          <h2 class="h2" id="graph-title">4,567 条关系，<br>每条都有出处</h2>
+          <p class="sub">从 4 本冶金教材的理论章节和知识库里抽出概念和关系，每条附原文引语、逐字核对。问答时先认出问的是铜还是锌，再带上相关概念的关系和书页。</p>
+        </header>
+        <figure class="card kg-card rv" id="kg" aria-label="电解知识图谱，可按社区或金属着色。搜索或点选概念，查看相连的概念、取值和出处。">
+          <div class="kg-bar">
+            <div class="kg-search">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>
+              <input type="search" id="kg-query" placeholder="搜索概念，如 槽电压" aria-label="搜索图中概念" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="kg-matches" autocomplete="off">
+              <ul id="kg-matches" role="listbox" aria-label="匹配的概念" hidden></ul>
+            </div>
+            <div class="chips" role="group" aria-label="常用概念">
+              <button type="button" class="chip-btn" data-node="槽电压" aria-pressed="false">槽电压</button>
+              <button type="button" class="chip-btn" data-node="短路" aria-pressed="false">短路</button>
+              <button type="button" class="chip-btn" data-node="电流效率" aria-pressed="false">电流效率</button>
+              <button type="button" class="chip-btn" data-node="阳极钝化" aria-pressed="false">阳极钝化</button>
+              <button type="button" class="chip-btn" data-node="添加剂" aria-pressed="false">添加剂</button>
+            </div>
+            <div class="kg-tools">
+              <div class="seg2" role="group" aria-label="着色方式">
+                <button type="button" data-color="comm" aria-pressed="true">按社区</button>
+                <button type="button" data-color="metal" aria-pressed="false">按金属</button>
+              </div>
+            </div>
+          </div>
+          <div class="kg-body">
+            <div class="kg-stage">
+              <canvas id="kg-canvas" tabindex="0" aria-label="三维知识图谱，用方向键旋转，加减号缩放，Esc 返回总览"></canvas>
+              <p class="kg-count" id="kg-count"></p>
+              <p class="kg-legend" id="kg-legend"></p>
+              <p class="kg-hint">拖动旋转 · 点选概念 · Ctrl + 滚轮缩放</p>
+              <div class="kg-zoom" role="group" aria-label="视图">
+                <button type="button" id="kg-motion" aria-label="暂停动画" title="暂停动画"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+                <button type="button" data-zoom="out" aria-label="缩小" title="缩小"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+                <button type="button" data-zoom="in" aria-label="放大" title="放大"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+                <button type="button" data-zoom="reset" aria-label="复位" title="复位"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1.3 7M4 4v6h6"/></svg></button>
+              </div>
+            </div>
+            <div class="kg-panel" id="kg-panel" aria-live="polite"></div>
+          </div>
+          <noscript><p style="padding:16px 22px">开启 JavaScript 后可旋转查看知识图谱。</p></noscript>
+        </figure>
+        <div class="stats3 kg-stats rv">
+          <div><b>0.677<span class="arrow">→</span>0.754</b><span>94 题检索召回</span><p>13 题变好、0 题变差，p = 0.0002。</p></div>
+          <div><b>10<span class="arrow">→</span>0</b><span>混进另一种金属的段落</span><p>每题检索前 3 段；铜和锌不再互相挤占。</p></div>
+          <div><b>1<span class="arrow">→</span>6</b><span>智果问答盲评答对</span><p>接进智果知识问答后，重跑检索变好的那 13 题。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 demo -->
+    <section class="sec" id="demo" aria-labelledby="demo-title">
+      <div class="wrap">
+        <header class="sec-head rv">
+          <p class="eyebrow">证据决定推不推</p>
+          <h2 class="h2" id="demo-title">同一个热点，<br>推还是不推？</h2>
+          <p class="sub">证据够才推给工人；只亮了一帧就先跟踪；被遮挡就先不判。</p>
+        </header>
+        <div class="demo-ctl rv">
+          <div class="seg3" role="group" aria-label="切换复核场景">
+            <button type="button" data-scene="persistent" aria-pressed="true">持续发热</button>
+            <button type="button" data-scene="transient" aria-pressed="false">瞬时热点</button>
+            <button type="button" data-scene="occluded" aria-pressed="false">槽面遮挡</button>
+          </div>
+        </div>
+        <div class="card demo rv">
+          <div class="demo-grid">
+            <div class="demo-vis"><canvas id="thermal-map" width="1440" height="900" role="img" aria-label="示意热像：四个槽，3 号槽第 20 块板为候选">示意热像：四个槽，候选为 3 号槽第 20 块板。</canvas></div>
+            <div class="demo-side" id="evidence" aria-live="polite">
+              <p id="status" class="status serious">严重 · 建议复核</p>
+              <p class="target-title">3 号槽 · 第 20 块<small>估计板位</small></p>
+              <dl class="facts">
+                <div data-m="yes"><dt>单帧</dt><dd id="fact-thermal">比邻板明显更热</dd></div>
+                <div data-m="yes"><dt>邻帧</dt><dd id="fact-history">同一板位持续发热</dd></div>
+                <div data-m="yes"><dt>工况</dt><dd id="fact-context">槽面可见</dd></div>
+              </dl>
+              <p id="instruction" class="instruction">核对槽牌和板位，回传复核结果。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 field -->
+    <section class="sec sec-alt" id="field" aria-labelledby="field-title">
+      <div class="wrap">
+        <header class="sec-head rv">
+          <p class="eyebrow">现场</p>
+          <h2 class="h2" id="field-title">手机、看板、眼镜，<br>看同一条告警</h2>
+          <p class="sub">工人手机只收新报警和升级；班组长看板盯超时和处理后仍报；Rokid 眼镜把板位放进视野，回传三端同步。</p>
+        </header>
+        <div class="devices">
+          <div class="dev-stack dev-left">
+          <div class="card dev-card rv">
+            <h3>工人手机</h3>
+            <p>点开看依据，一键回传：已到现场、已处理、误报。</p>
+            <div class="dev-vis">
+              <div class="phone" aria-label="示意：工人手机收到严重告警" role="img">
+                <div class="phone-in">
+                  <p class="ph-status"><span>03:42</span><span>夜班</span></p>
+                  <p class="ph-head">电解哨兵<small>工人端 · 锌电积</small></p>
+                  <div class="ph-card">
+                    <p class="ph-t"><em>严重</em>3 号槽 · 第 20 块</p>
+                    <p class="ph-why">靠导电排一端发热，同一板位持续发热。推断：多为析出锌凸起或极板变形。</p>
+                    <p class="ph-acts"><span>已到现场</span><span>已处理</span><span>误报</span></p>
+                  </div>
+                  <div class="ph-card mid">
+                    <p class="ph-t"><em>中等</em>14 号槽 · 第 25 块</p>
+                    <p class="ph-why">已推送 · 等待回传</p>
+                  </div>
+                  <p class="ph-tabs"><b>告警</b><span>交班</span><span>回传</span></p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card dev-card dev-num rv">
+            <b>−81%</b>
+            <span>工人端新推送</span>
+            <p>只在新报警和升级时推：测试日 479 帧由 3,299 条减到 623 条，每 10 分钟 1.9 → 0.36 条，满足 EEMUA 191 的 ≤ 1 条。</p>
+          </div>
+          </div>
+          <div class="dev-stack">
+            <div class="card dev-card rv">
+              <h3>Rokid 眼镜 · 真机画面</h3>
+              <p>视野里显示槽号、板位和依据；在眼镜上回传，看板同步。黑色在镜片上是透明的。</p>
+              <div class="dev-vis">
+                <div class="glasses" id="glasses">
+                  <img src="img/rokid-a.webp" width="1008" height="556" loading="lazy" alt="Rokid 眼镜真机画面：3 槽 20 板，严重短路，待处理；依据和操作提示">
+                  <img class="b" src="img/rokid-b.webp" width="1008" height="556" loading="lazy" alt="">
+                </div>
+              </div>
+            </div>
+            <div class="card dev-card rv">
+              <h3>班组长看板</h3>
+              <p>严重 10 分钟、中等 60 分钟没回传就提醒；提问直达智果多智能体。</p>
+              <div class="dev-vis">
+                <div class="board" role="img" aria-label="示意：班组长看板，超时未回传 2 条，处理后仍报 1 条">
+                  <p class="board-bar">班组长看板 · 本班<span>示意</span></p>
+                  <div class="board-body">
+                    <dl class="bd-stats">
+                      <div><dt>超时未回传</dt><dd class="bad">2</dd></div>
+                      <div><dt>处理后仍报</dt><dd class="warn">1</dd></div>
+                    </dl>
+                    <div class="bd-list">
+                      <ul>
+                        <li><em>严重</em><b>3 号槽 · 第 20 块</b><span>18 分钟未回传</span></li>
+                        <li><em class="m">中等</em><b>14 号槽 · 第 25 块</b><span>已到现场</span></li>
+                      </ul>
+                      <p class="bd-ask"><span>问智果：先处理哪些板？</span><b>↵</b></p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 results -->
+    <section class="sec" id="results" aria-labelledby="results-title">
+      <div class="wrap">
+        <header class="sec-head rv">
+          <p class="eyebrow">留出测试</p>
+          <h2 class="h2" id="results-title">误报少两成，<br>严重槽多抓 17 个百分点</h2>
+          <p class="sub">同一批 419 帧（5 月 20–31 日），按日期划分，阈值在测试前选定。代价也照实写：判成严重的槽更多，要多复核。</p>
+        </header>
+        <figure class="card res" id="res" aria-label="纯 YOLO11s 与巡检 Agent 在 419 帧留出数据上的对比">
+          <div class="res-head">
+            <h3>纯 YOLO11s　对比　巡检 Agent</h3>
+            <p class="res-legend"><span><i class="sw-base"></i>纯 YOLO11s</span><span><i class="sw-agent"></i>巡检 Agent</span></p>
+          </div>
+          <div class="brow" role="group" aria-label="极板误报：1,227 次降到 949 次，减少 22.7%">
+            <p class="bl">极板误报</p>
+            <div class="bp"><div class="row"><span class="bar" style="--w:100%"></span><span class="bv">1,227</span></div><div class="row"><span class="bar agent" style="--w:77.3%"></span><span class="bv agent">949</span></div></div>
+            <span class="verdict good">−22.7%</span>
+          </div>
+          <div class="brow" role="group" aria-label="严重槽召回：62.2% 升到 79.3%">
+            <p class="bl">严重槽召回</p>
+            <div class="bp"><div class="row"><span class="bar" style="--w:62.2%"></span><span class="bv">62.2%</span></div><div class="row"><span class="bar agent" style="--w:79.3%"></span><span class="bv agent">79.3%</span></div></div>
+            <span class="verdict good">+17.1 个百分点</span>
+          </div>
+          <div class="brow" role="group" aria-label="极板召回：82.3% 对 82.0%，基本持平">
+            <p class="bl">极板召回</p>
+            <div class="bp"><div class="row"><span class="bar" style="--w:82.3%"></span><span class="bv">82.3%</span></div><div class="row"><span class="bar agent" style="--w:82%"></span><span class="bv agent">82.0%</span></div></div>
+            <span class="verdict flat">持平</span>
+          </div>
+          <div class="brow" role="group" aria-label="严重槽精度：74.0% 降到 61.1%，判成严重的槽要多复核">
+            <p class="bl">严重槽精度</p>
+            <div class="bp"><div class="row"><span class="bar" style="--w:74%"></span><span class="bv">74.0%</span></div><div class="row"><span class="bar agent" style="--w:61.1%"></span><span class="bv agent">61.1%</span></div></div>
+            <span class="verdict down">要多复核</span>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- closing -->
+    <section class="sec closing" id="more" aria-labelledby="more-title">
+      <div class="closing-bg" aria-hidden="true"><img src="electrowinning-hall.webp" alt="" width="1672" height="941" loading="lazy"></div>
+      <div class="wrap">
+        <header class="sec-head rv">
+          <h2 class="h2" id="more-title">完整的方案、数据和工作流</h2>
+        </header>
+        <div class="go rv">
+          <a href="report.html"><small>作品报告</small><b>从问题到结果</b><p>架构、快慢协作、知识自进化、知识图谱、评测方法和全部结果。</p><span class="arr">打开报告<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+          <a href="workflows.html"><small>智果工作流</small><b>7 条工作流与多智能体</b><p>在华为云智果 AgentArts 上搭的画布、模型设置、评估和调用链。</p><span class="arr">打开工作流<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+        </div>
+        <p class="caveat">评测基于历史留出数据；现场连续运行和光学对位仍需验证。页面里的车间画面为三维渲染和示意图，手机和看板为示意。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-in">
+      <a class="brand" href="#top"><svg aria-hidden="true"><use href="#i-mark"/></svg>电解哨兵</a>
+      <nav aria-label="页脚">
+        <a href="report.html">作品报告</a>
+        <a href="workflows.html">智果工作流</a>
+        <a href="https://github.com/Travor278/electrolysis-sentinel" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <p>华为 ICT 大赛 · 赛题 2 · 中南大学铜哨队</p>
+    </div>
+  </footer>
+</body>
+</html>
