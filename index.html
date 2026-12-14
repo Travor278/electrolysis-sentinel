@@ -294,6 +294,45 @@
           <div><b>16<small>/16</small></b><span>没答案的题全部拒答</span><p>知识库里没有的，就说没有，不编数字。</p></div>
           <div><b>13 : 0</b><span>94 题逐题对比</span><p>v0 → v4 变好 13 题、变差 0 题，p = 0.0002。公开资料题只在被问到的缺口上涨。</p></div>
         </div>
+        <div class="evo-more rv">
+          <div class="card evo-matrix">
+            <h3>每一版都用冻结题库逐项验收</h3>
+            <p class="em-sub">规则判分；颜色越深答对越多。旧题、拒答的两个数分别是原题库和第 4 轮后补的题。</p>
+            <div class="em-wrap">
+              <table class="vmatrix">
+                <thead><tr><th scope="col">知识库版本</th><th scope="col">公开资料·驱动<small>8 题</small></th><th scope="col">公开资料·留出<small>8 题</small></th><th scope="col">新留出<small>24 题</small></th><th scope="col">车间经验<small>10 题</small></th><th scope="col">旧题保持</th><th scope="col">无答案拒答</th></tr></thead>
+                <tbody>
+                <tr><th scope="row">v0 进化前</th><td style="--f:0.00"><span>0/8</span></td><td style="--f:0.00"><span>0/8</span></td><td style="--f:0.00"><span>0/24</span></td><td style="--f:0.00"><span>0/10</span></td><td class="na">基准</td><td style="--f:1.00"><span>8/8 · 8/8</span></td></tr>
+                <tr><th scope="row">v1</th><td style="--f:0.12"><span>1/8</span></td><td style="--f:0.00"><span>0/8</span></td><td class="na">—</td><td style="--f:0.30"><span>3/10</span></td><td style="--f:1.00"><span>9/9</span></td><td style="--f:1.00"><span>8/8</span></td></tr>
+                <tr><th scope="row">v2</th><td style="--f:0.25"><span>2/8</span></td><td style="--f:0.00"><span>0/8</span></td><td class="na">—</td><td style="--f:1.00"><span>10/10</span></td><td style="--f:1.00"><span>9/9</span></td><td style="--f:1.00"><span>8/8</span></td></tr>
+                <tr><th scope="row">v3</th><td style="--f:0.38"><span>3/8</span></td><td style="--f:0.12"><span>1/8</span></td><td class="na">—</td><td style="--f:1.00"><span>10/10</span></td><td style="--f:1.00"><span>9/9</span></td><td style="--f:1.00"><span>8/8</span></td></tr>
+                <tr><th scope="row">v4</th><td style="--f:0.38"><span>3/8</span></td><td style="--f:0.12"><span>1/8</span></td><td style="--f:0.04"><span>1/24</span></td><td style="--f:1.00"><span>10/10</span></td><td style="--f:1.00"><span>9/9 · 16/16</span></td><td style="--f:1.00"><span>8/8 · 8/8</span></td></tr>
+                <tr class="cur"><th scope="row">v5 在用</th><td style="--f:0.38"><span>3/8</span></td><td style="--f:0.12"><span>1/8</span></td><td style="--f:0.00"><span>0/24</span></td><td style="--f:1.00"><span>10/10</span></td><td style="--f:1.00"><span>9/9 · 16/16</span></td><td style="--f:1.00"><span>8/8 · 8/8</span></td></tr>
+                <tr class="off"><th scope="row">v6 加教材（未采用）</th><td style="--f:0.25"><span>2/8</span></td><td style="--f:0.00"><span>0/8</span></td><td style="--f:0.04"><span>1/24</span></td><td style="--f:1.00"><span>10/10</span></td><td style="--f:0.91"><span>8/9 · 15/16</span></td><td style="--f:1.00"><span>8/8 · 8/8</span></td></tr>
+                <tr class="off"><th scope="row">对照：原文直接入库</th><td style="--f:0.25"><span>2/8</span></td><td style="--f:0.12"><span>1/8</span></td><td style="--f:0.00"><span>0/24</span></td><td style="--f:0.70"><span>7/10</span></td><td style="--f:0.91"><span>8/9 · 15/16</span></td><td style="--f:1.00"><span>8/8 · 8/8</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="em-foot">94 题严格口径：v0 → v4 变好 13 题、变差 0 题（p = 0.0002）；整理入库对原文直接入库 7 : 1（p = 0.07）；v4 → v5 再好 1 题。第 6 轮加教材后每题只取 3 段，挤掉了原来答对用的段落，对 v5 是 2 : 4，所以没有采用。</p>
+          </div>
+          <div class="evo-side">
+            <div class="card evo-funnel">
+              <h3>六轮采编，层层把关</h3>
+              <p class="fn-lead">88 个采编任务，写成的条目：</p>
+              <div class="fn-row"><span>写成条目提交</span><i style="--w:100%"></i><b>298</b></div>
+              <div class="fn-row"><span>过溯源护栏</span><i style="--w:97%"></i><b>289</b></div>
+              <div class="fn-row hl"><span>人工审核通过</span><i style="--w:42.3%"></i><b>126</b></div>
+              <p class="fn-foot">溯源护栏拦下 9 条：改写过的引文、原文里没有的数字、伪造的回执。共用 23.8 万 token。</p>
+            </div>
+            <div class="card evo-kb">
+              <h3>在用的知识库 v5</h3>
+              <p class="kb-big"><b>71</b><span>条</span></p>
+              <div class="kb-bar"><i style="--w:83.1%"></i></div>
+              <p class="kb-legend"><span><i class="a"></i>公开资料 59</span><span><i class="b"></i>车间经验 12</span></p>
+              <p class="fn-foot">平台离线评估的正确性：进化前 0.59 → v3 0.95。</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -425,11 +464,16 @@
           <div class="dev-stack">
             <div class="card dev-card rv">
               <h3>Rokid 眼镜 · 真机画面</h3>
-              <p>视野里显示槽号、板位和依据；在眼镜上回传，看板同步。黑色在镜片上是透明的。</p>
+              <p>槽号、板位和依据直接浮在视野里；在眼镜上回传，看板同步。下面是真机画面叠在车间夜景上的样子。</p>
               <div class="dev-vis">
-                <div class="glasses" id="glasses">
-                  <img src="img/rokid-a.webp" width="1008" height="556" loading="lazy" alt="Rokid 眼镜真机画面：3 槽 20 板，严重短路，待处理；依据和操作提示">
-                  <img class="b" src="img/rokid-b.webp" width="1008" height="556" loading="lazy" alt="">
+                <div class="glasses ar" id="glasses">
+                  <img class="world" src="img/hero-dark.webp" width="1280" height="720" loading="lazy" alt="">
+                  <div class="lens">
+                    <img class="hud" src="img/rokid-a.webp" width="1008" height="556" loading="lazy" alt="Rokid 眼镜真机画面叠加在车间视野上：3 槽 20 板，严重短路，待处理；依据和操作提示">
+                    <img class="hud b" src="img/rokid-b.webp" width="1008" height="556" loading="lazy" alt="">
+                    <i class="cn tl"></i><i class="cn tr"></i><i class="cn bl"></i><i class="cn br"></i>
+                  </div>
+                  <span class="ar-tag"><i></i>Rokid Glasses · 真机 HUD</span>
                 </div>
               </div>
             </div>

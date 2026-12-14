@@ -181,18 +181,38 @@
         </div>
       </section>
 
-      <section class="wf-row" id="eval" aria-labelledby="eval-title">
-        <div class="wf-text rv">
-          <p class="eyebrow">评估与观测</p>
-          <h3 id="eval-title">用平台自己的评估对比版本</h3>
-          <p>知识自进化的三个版本在智果上做离线评估对比：正确性由进化前的 0.59 升到 0.95，参考答案遵从度由 0.39 升到 0.64。另做了在线评估、失效分析和调用链观测；失效分析查出部署后的单智能体会越权联网，据此给它单开只读的 14 个工具。</p>
-          <div class="wf-meta"><span>离线评估 40 题：正确 1.00 · 相关 0.93</span><span>运行时 API 3/3 成功</span></div>
+      <section class="wf-block" id="eval" aria-labelledby="eval-title">
+        <div class="wf-block-head rv">
+          <div>
+            <p class="eyebrow">评估与观测</p>
+            <h3 id="eval-title">在智果上评、测、查</h3>
+          </div>
+          <div>
+            <p>离线评估、版本对比、在线评估、失效分析和调用链观测，都用智果平台自己的工具做；另有冻结题库、规则判分和故障注入，平台的打分和规则判分互相印证。</p>
+          </div>
         </div>
-        <div class="backdrop rv">
-          <figure class="shot">
-            <div class="shot-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>智果 · 评估任务对比</span></div>
-            <img src="img/zg-compare.webp" width="1574" height="874" loading="lazy" alt="智果评估对比页：基线组（知识进化 v3）、对照组 1（原文直接入库）、对照组 2（进化前 v0）的正确性 0.95、0.77、0.59，参考答案遵从度 0.64、0.55、0.39">
-          </figure>
+        <div class="evalboard rv">
+          <div class="eb-card eb-span7">
+            <h4>知识自进化：三个版本的平台离线评估</h4>
+            <div class="eb-two">
+              <div class="eb-bars"><h5>正确性</h5><div class="eb-row"><span>进化前 v0</span><i style="--w:59%"></i><b>0.59</b></div><div class="eb-row"><span>原文直接入库（对照）</span><i style="--w:77%"></i><b>0.77</b></div><div class="eb-row"><span>知识进化 v3</span><i style="--w:95%" class="hl"></i><b>0.95</b></div></div>
+              <div class="eb-bars"><h5>参考答案遵从度</h5><div class="eb-row"><span>进化前 v0</span><i style="--w:39%"></i><b>0.39</b></div><div class="eb-row"><span>原文直接入库（对照）</span><i style="--w:55%"></i><b>0.55</b></div><div class="eb-row"><span>知识进化 v3</span><i style="--w:64%" class="hl"></i><b>0.64</b></div></div>
+            </div>
+            <p class="eb-foot">108 个回答上，平台评估和规则判分一致率 94%（κ = 0.89）；平台还查出原文直接入库里"短路致电压升高"这条错误。</p>
+          </div>
+          <div class="eb-card eb-span5">
+            <h4>班组长问答：平台离线评估 40 题</h4>
+            <div class="eb-gauges"><div class="eb-gauge"><svg viewBox="0 0 84 84" aria-hidden="true"><circle class="g-bg" cx="42" cy="42" r="34"/><circle class="g-fg" cx="42" cy="42" r="34" stroke-dasharray="213.6 213.6"/></svg><b>1.00</b><span>正确</span></div><div class="eb-gauge"><svg viewBox="0 0 84 84" aria-hidden="true"><circle class="g-bg" cx="42" cy="42" r="34"/><circle class="g-fg" cx="42" cy="42" r="34" stroke-dasharray="198.7 213.6"/></svg><b>0.93</b><span>相关</span></div><div class="eb-gauge"><svg viewBox="0 0 84 84" aria-hidden="true"><circle class="g-bg" cx="42" cy="42" r="34"/><circle class="g-fg" cx="42" cy="42" r="34" stroke-dasharray="188.0 213.6"/></svg><b>0.88</b><span>遵从</span></div></div>
+            <p class="eb-foot">模型评估器打分，51 秒跑完；扣分主要来自附加的规程提示和反问的字面比对。</p>
+          </div>
+          <div class="eb-tile"><b>4/4</b><span>多智能体分派正确</span><small>推送、交班、问答、回传各一句；另测铜 3 锌 1 全对</small></div>
+          <div class="eb-tile"><b>3/3</b><span>运行时 API 调用成功</span><small>API Key 鉴权，7 次模型调用、6,907 token，均 2.5 秒</small></div>
+          <div class="eb-tile"><b>89.3<em>%</em></b><span>知识库检索 Top-1</span><small>28 题，Top-3 为 100%，盘古向量与重排</small></div>
+          <div class="eb-tile"><b>40/40</b><span>模型选型：DeepSeek-V4.1-Flash</span><small>openPangu-2.1-Pro 38/40；中位 9.3 秒对 11.6 秒</small></div>
+          <div class="eb-tile"><b>2/2</b><span>故障注入被护栏拦下</span><small>推送 1,977 token / 13 秒，问答 2,951 token / 12 秒</small></div>
+          <div class="eb-tile"><b>30/30</b><span>回答核对：取数题</span><small>离线对拍 40 题、不耗 token；知识与反问 6/10</small></div>
+          <div class="eb-tile"><b>0.75</b><span>在线评估：真实准确</span><small>运行时 4 条调用链，相关性 0.63</small></div>
+          <div class="eb-tile"><b>3 → 14</b><span>失效分析 → 只读工具</span><small>3 个会话查出 3 类故障，单智能体越权联网，收敛为 14 个只读工具</small></div>
         </div>
       </section>
     </div>
