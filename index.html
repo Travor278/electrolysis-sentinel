@@ -36,6 +36,7 @@
         <a href="#graph">知识图谱</a>
         <a href="#field">现场</a>
         <a href="#results">结果</a>
+        <a href="#general">指标</a>
       </nav>
       <div class="tools">
         <a class="tlink" href="report.html">作品报告</a>
@@ -538,6 +539,64 @@
             <span class="verdict down">要多复核</span>
           </div>
         </figure>
+        <figure class="card det rv" id="det" aria-label="检测器对比：在我们的数据上用同一套代码训练和算分，YOLO11s 的 mAP@0.5:0.95 为 77.1，RT-DETR-L 75.9，Faster R-CNN 74.2，DETR 48.8；论文方法 Care-Zn-DETR 56.2、Care-Zn-FRCNN 50.4 为原文报告值">
+          <div class="res-head">
+            <h3>检测器对比　mAP@0.5:0.95</h3>
+            <p class="res-legend"><span><i class="sw-agent"></i>本作品</span><span><i class="sw-base"></i>同一份数据重训</span><span><i class="sw-paper"></i>论文报告值</span></p>
+          </div>
+          <div class="det-cols" aria-hidden="true"><span>方法</span><span>随机划分（论文口径）</span><span>mAP@0.5</span><span>按日期划分</span></div>
+          <div class="drow hl"><p class="dn">YOLO11s<small>本作品的检测器</small></p><div class="dbar"><i style="--w:77.1%"></i><b>77.1</b></div><span class="dv" data-k="mAP@0.5">92.5</span><span class="dv" data-k="按日期">23.3</span></div>
+          <div class="drow"><p class="dn">RT-DETR-L</p><div class="dbar"><i style="--w:75.9%"></i><b>75.9</b></div><span class="dv" data-k="mAP@0.5">89.4</span><span class="dv" data-k="按日期">21.6</span></div>
+          <div class="drow"><p class="dn">Faster R-CNN</p><div class="dbar"><i style="--w:74.2%"></i><b>74.2</b></div><span class="dv" data-k="mAP@0.5">90.8</span><span class="dv" data-k="按日期">19.3</span></div>
+          <div class="drow"><p class="dn">DETR</p><div class="dbar"><i style="--w:48.8%"></i><b>48.8</b></div><span class="dv" data-k="mAP@0.5">80.9</span><span class="dv" data-k="按日期">8.2</span></div>
+          <div class="drow paper"><p class="dn">Care-Zn-DETR<small>周灿宗论文方法</small></p><div class="dbar"><i style="--w:56.2%"></i><b>56.2</b></div><span class="dv" data-k="mAP@0.5">60.5</span><span class="dv" data-k="按日期">—</span></div>
+          <div class="drow paper"><p class="dn">Care-Zn-FRCNN<small>周灿宗论文方法</small></p><div class="dbar"><i style="--w:50.4%"></i><b>50.4</b></div><span class="dv" data-k="mAP@0.5">52.3</span><span class="dv" data-k="按日期">—</span></div>
+          <p class="det-note">论文方法取原文表 5-5 的报告值（论文自有数据）；其余四个在我们的数据上用同一套代码训练、算分。按日期划分时测试日不进训练，更严。</p>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 09 general metrics -->
+    <section class="sec sec-alt" id="general" aria-labelledby="general-title">
+      <div class="wrap">
+        <header class="sec-head rv">
+          <p class="eyebrow">通用指标</p>
+          <h2 class="h2" id="general-title">同一把尺子，<br>换个智能体也能量</h2>
+          <p class="sub">按智能体评测常用的五个维度归类，每个指标都不依赖这道赛题：换一个行业、换一个智能体，照同样的口径就能算。</p>
+        </header>
+        <div class="gm rv">
+          <div class="gm-col">
+            <h3>做对<small>Task success</small></h3>
+            <div class="gm-item"><p class="gm-v">40<small>/40</small></p><p class="gm-n">任务成功率</p><p class="gm-d">智果单智能体答 40 道冻结新题，规则判分</p></div>
+            <div class="gm-item"><p class="gm-v">40<small>/40</small></p><p class="gm-n">工具调用准确率</p><p class="gm-d">选对工具，时间、槽号等参数也对</p></div>
+            <div class="gm-item"><p class="gm-v">1.00</p><p class="gm-n">评估器打分：正确性</p><p class="gm-d">智果预置评估器，同 40 题；相关性 0.93</p></div>
+          </div>
+          <div class="gm-col">
+            <h3>可信<small>Groundedness</small></h3>
+            <div class="gm-item"><p class="gm-v">99.97<small>%</small></p><p class="gm-n">忠实度</p><p class="gm-d">快模型写的 3,454 条推送，原文过 7 项事实核对</p></div>
+            <div class="gm-item"><p class="gm-v">0<small>/40</small></p><p class="gm-n">编造率</p><p class="gm-d">回答里出现工具没给的槽号、板号</p></div>
+            <div class="gm-item"><p class="gm-v">16<small>/16</small></p><p class="gm-n">拒答准确率</p><p class="gm-d">知识库里没有的题，全部答"暂未收录"</p></div>
+          </div>
+          <div class="gm-col">
+            <h3>稳健<small>Robustness</small></h3>
+            <div class="gm-item"><p class="gm-v">5<small>/5</small></p><p class="gm-n">工具故障安全降级</p><p class="gm-d">注入报错和超时：不编数，告诉现场怎么做</p></div>
+            <div class="gm-item"><p class="gm-v">2<small>/2</small></p><p class="gm-n">输出故障恢复</p><p class="gm-d">注入编造的数：护栏拦下，慢模型接住</p></div>
+            <div class="gm-item"><p class="gm-v">−74<small>%</small></p><p class="gm-n">干扰下的误报</p><p class="gm-d">9 种合成干扰压测，热缆线造成的误报</p></div>
+          </div>
+          <div class="gm-col">
+            <h3>高效<small>Efficiency</small></h3>
+            <div class="gm-item"><p class="gm-v">9.3<small> 秒</small></p><p class="gm-n">时延中位数</p><p class="gm-d">智果单智能体每题；九成在 13.6 秒内</p></div>
+            <div class="gm-item"><p class="gm-v">2.5<small>%</small></p><p class="gm-n">慢模型升级率</p><p class="gm-d">40 题里只有 1 题要慢模型兜底</p></div>
+            <div class="gm-item"><p class="gm-v">−81<small>%</small></p><p class="gm-n">模型调用量</p><p class="gm-d">只在新报警和升级时写推送</p></div>
+          </div>
+          <div class="gm-col">
+            <h3>会学<small>Continual learning</small></h3>
+            <div class="gm-item"><p class="gm-v">13<small> : 0</small></p><p class="gm-n">知识增益</p><p class="gm-d">94 题逐题比：变好 13、变差 0（p = 0.0002）</p></div>
+            <div class="gm-item"><p class="gm-v">25<small>/25</small></p><p class="gm-n">不遗忘</p><p class="gm-d">知识进化后，原来答对的旧题全部保持</p></div>
+            <div class="gm-item"><p class="gm-v">0.754</p><p class="gm-n">检索召回</p><p class="gm-d">接入知识图谱前 0.677，13 题变好、0 题变差</p></div>
+          </div>
+        </div>
+        <p class="gm-foot rv">评测本身也核过：智果评估器和规则判分在 108 个回答上一致 94%（κ = 0.89）。每项的算法和样本见<a href="report.html#general">作品报告</a>。</p>
       </div>
     </section>
 
