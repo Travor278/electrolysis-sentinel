@@ -784,7 +784,6 @@ b, strong { font-weight: 600; }
 .drow.paper .dbar i { background: repeating-linear-gradient(135deg, var(--faint) 0 1.5px, transparent 1.5px 5px); box-shadow: inset 0 0 0 1px var(--line-2); }
 .dv { text-align: right; font-family: var(--num); font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .drow.hl .dv { color: var(--ink); font-weight: 600; }
-.det-note { margin-top: 18px; font-size: 13.5px; line-height: 1.7; color: var(--muted); }
 .js .det .dbar i { transform: scaleX(0); transition: transform 1.2s cubic-bezier(.3, .6, .2, 1); }
 .js .det.in .dbar i { transform: none; }
 .res-legend span { white-space: nowrap; }
